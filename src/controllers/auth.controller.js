@@ -2,8 +2,21 @@ import UserModel from "../models/user.model.js";
 import jwt from "jsonwebtoken"
 async function registerUser(req,res) {
 
-
     const{username, email, password} = req.body
+
+
+    const isUserAlreadyExists = await UserModel.findOne({
+        email
+    })
+
+    if(isUserAlreadyExists){
+        return res.status(409).json({
+            message : "user alredy exists"
+        })
+    }
+
+
+     
 
     const user = await UserModel.create({
         username,
@@ -22,9 +35,9 @@ async function registerUser(req,res) {
         message : "User register successfully",
         user
     })
-
-
-
+    
+      
+   
 
 }
 
